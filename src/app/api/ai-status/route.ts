@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { checkProviderHealth, getActiveProvider, getActiveModel } from '@/lib/ai/providers'
+import { checkProviderHealth } from '@/lib/ai/providers'
 
 // GET /api/ai-status — returns live status of all AI providers
 export async function GET() {
@@ -20,7 +20,6 @@ export async function POST(req: NextRequest) {
 
     let baseURL = 'https://api.openai.com'
     let apiKey = ''
-    let url = ''
 
     if (provider === 'openai') {
       baseURL = 'https://api.openai.com'

@@ -114,7 +114,7 @@ export default function GarageAutomationPage() {
               <p className="text-brand-muted text-base leading-relaxed mb-6">
                 Your garage door is one of the most-used entry points in your home — and often the most
                 overlooked when it comes to smart home automation. A smart garage controller adds security,
-                convenience, and peace of mind that most homeowners quickly can't live without.
+                convenience, and peace of mind that most homeowners quickly can&apos;t live without.
               </p>
               <p className="text-brand-muted text-base leading-relaxed mb-8">
                 From simple retrofits that connect to your existing opener, to full new smart opener installations,
@@ -123,7 +123,7 @@ export default function GarageAutomationPage() {
               </p>
 
               <div className="grid sm:grid-cols-2 gap-4">
-                {REASONS.map(({ icon: Icon, color, title, desc }) => (
+                {REASONS.map(({ color, title, desc }) => (
                   <div key={title} className="glass-card p-4 rounded-xl border-l-2" style={{ borderColor: color }}>
                     <h4 className="font-display text-xs font-bold text-white mb-1">{title}</h4>
                     <p className="text-brand-muted text-xs leading-relaxed">{desc}</p>
@@ -162,7 +162,7 @@ export default function GarageAutomationPage() {
             <h2 className="section-title mb-4">Never Worry About Your Garage Again</h2>
             <p className="section-subtitle mb-8">
               Etrenzik installs and programs smart garage systems that give you total control and peace of mind —
-              whether you're at home, at work, or on the other side of the world.
+              whether you&apos;re at home, at work, or on the other side of the world.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link href="/contact?type=smart-home&service=garage-automation" className="btn-primary">

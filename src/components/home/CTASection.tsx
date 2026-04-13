@@ -11,7 +11,7 @@ export default function CTASection() {
         <div className="max-w-3xl mx-auto text-center">
           <span className="badge-cyan mb-6">Ready to Start?</span>
           <h2 className="section-title mb-6">
-            Let's Build the<br />
+            Let&apos;s Build the<br />
             <span className="text-gradient">Future Together</span>
           </h2>
           <p className="text-brand-muted text-lg mb-10 leading-relaxed">

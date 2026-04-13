@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import {
-  Music, Speaker, Wifi, Radio, Smartphone, CheckCircle2,
-  ArrowRight, Phone, Headphones, Volume2, PhoneCall
+  Wifi, Radio, Smartphone, CheckCircle2,
+  ArrowRight, Phone, Headphones, Volume2,
 } from 'lucide-react'
 import type { Metadata } from 'next'
 
@@ -54,8 +54,8 @@ export default function WholeHomeAudioPage() {
               <span className="text-gradient">Audio</span>
             </h1>
             <p className="text-brand-muted text-xl leading-relaxed mb-8 max-w-2xl">
-              Imagine all of your family's favorite music available through a single system, accessible
-              anywhere in your home. Whether you're working, playing, or relaxing — your music follows you.
+              Imagine all of your family&apos;s favorite music available through a single system, accessible
+              anywhere in your home. Whether you&apos;re working, playing, or relaxing — your music follows you.
             </p>
             <div className="flex flex-wrap gap-4">
               <Link href="/contact?type=smart-home&service=audio" className="btn-primary">
@@ -77,7 +77,7 @@ export default function WholeHomeAudioPage() {
           <div className="text-center mb-14">
             <h2 className="section-title">Why Whole Home Audio?</h2>
             <p className="section-subtitle">
-              Etrenzik's whole home audio systems create immediate, memorable experiences for
+              Etrenzik&apos;s whole home audio systems create immediate, memorable experiences for
               all your guests the moment they walk through your front door.
             </p>
           </div>
@@ -106,7 +106,7 @@ export default function WholeHomeAudioPage() {
               </p>
               <p className="text-brand-muted leading-relaxed mb-4">
                 Each audio system is customized, designed, and installed for our clients based on
-                their family's individual needs. Users have full access and control of the music they
+                their family&apos;s individual needs. Users have full access and control of the music they
                 want to hear on the interface they prefer, such as tablets and smartphones.
               </p>
               <p className="text-brand-muted leading-relaxed mb-8">
@@ -147,7 +147,7 @@ export default function WholeHomeAudioPage() {
             <Headphones className="w-12 h-12 text-brand-primary mx-auto mb-5" />
             <h2 className="section-title mb-4">Ready to Hear the Difference?</h2>
             <p className="section-subtitle mb-8">
-              Let's design a whole home audio system that matches your home, your taste, and your budget.
+              Let&apos;s design a whole home audio system that matches your home, your taste, and your budget.
               Free design consultation included.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">

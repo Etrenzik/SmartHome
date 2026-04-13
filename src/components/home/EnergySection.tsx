@@ -107,7 +107,7 @@ export default function EnergySection() {
             <div className="led-line my-6" />
             <p className="text-xs text-brand-muted">
               All products sourced by Etrenzik are vetted for current energy code compliance.
-              Our team stays current with DLC, ENERGY STAR, and utility rebate program changes so you don't have to.
+              Our team stays current with DLC, ENERGY STAR, and utility rebate program changes so you don&apos;t have to.
             </p>
             <Link href="/energy#energy-codes" className="text-brand-primary text-xs font-semibold mt-3 inline-flex items-center gap-1 hover:gap-2 transition-all">
               View Energy Code Details <ArrowRight className="w-3 h-3" />

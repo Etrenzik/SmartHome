@@ -17,7 +17,7 @@ export default function ProductsPreview() {
               <span className="text-gradient-green">Products</span>
             </h2>
             <p className="text-brand-muted mt-3 max-w-lg">
-              Moving like it's going out of style. DLC Premium products with huge quantity discounts.
+              Moving like it&apos;s going out of style. DLC Premium products with huge quantity discounts.
               Same-day pickup or fast-ship nationwide.
             </p>
           </div>

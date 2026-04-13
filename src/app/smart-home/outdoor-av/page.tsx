@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Speaker, Monitor, Sunset, Lamp, Smartphone, CloudRain, Music, CheckCircle2, ArrowRight, Phone } from 'lucide-react'
+import { Speaker, Monitor, Sunset, Lamp, Smartphone, CheckCircle2, ArrowRight, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -114,11 +114,11 @@ export default function OutdoorAVPage() {
               </h2>
               <p className="text-brand-muted text-base leading-relaxed mb-6">
                 Your backyard deserves the same level of automation, quality, and attention as any room inside your home.
-                Whether you're hosting a party, watching the game outdoors, or enjoying a quiet evening by the fire pit,
+                Whether you&apos;re hosting a party, watching the game outdoors, or enjoying a quiet evening by the fire pit,
                 Etrenzik designs and installs outdoor entertainment systems that are built to last through any weather.
               </p>
               <p className="text-brand-muted text-base leading-relaxed mb-8">
-                Our landscape lighting designs enhance your property's beauty, safety, and security — automatically
+                Our landscape lighting designs enhance your property&apos;s beauty, safety, and security — automatically
                 adapting to the time of day or your custom scenes. Control everything with your voice or phone, or let
                 automation handle it all for you.
               </p>
@@ -162,7 +162,7 @@ export default function OutdoorAVPage() {
             <Sunset className="w-12 h-12 mx-auto mb-5" style={{ color: '#ff8c00' }} />
             <h2 className="section-title mb-4">Bring the Smart Home Outside</h2>
             <p className="section-subtitle mb-8">
-              Let's design an outdoor audio, video, and lighting system that elevates every moment outdoors.
+              Let&apos;s design an outdoor audio, video, and lighting system that elevates every moment outdoors.
               Contact Etrenzik for a free consultation and site assessment.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">

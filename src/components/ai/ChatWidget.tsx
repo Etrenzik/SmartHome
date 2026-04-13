@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { MessageCircle, X, Send, Minimize2, Bot, Sparkles, Zap } from 'lucide-react'
+import { MessageCircle, X, Send, Minimize2, Bot, Zap } from 'lucide-react'
 
 interface Message {
   id: string

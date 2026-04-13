@@ -50,7 +50,7 @@ export default function WhyEtrenzik() {
             <span className="text-gradient">LED Lighting</span>
           </h2>
           <p className="section-subtitle">
-            We're not just a supplier — we're your lighting partner. From audit to install to ongoing support,
+            We&apos;re not just a supplier — we&apos;re your lighting partner. From audit to install to ongoing support,
             we make commercial LED easy.
           </p>
         </div>

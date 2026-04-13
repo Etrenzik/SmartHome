@@ -3,7 +3,6 @@ import Link from 'next/link'
 import {
   Home, Music, Tv, Wifi, Lightbulb, SunMedium, EyeOff,
   DoorOpen, ShieldCheck, ArrowRight, CheckCircle2, Phone,
-  Thermometer, Speaker, Satellite
 } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -166,7 +165,7 @@ export default function SmartHomePage() {
               Key Features &amp; <span className="text-gradient">Advantages</span>
             </h2>
             <p className="section-subtitle">
-              Smart home automation doesn't just add convenience — it transforms how you live,
+              Smart home automation doesn&apos;t just add convenience — it transforms how you live,
               keeps your family safe, and helps you save on energy every month.
             </p>
           </div>
@@ -308,11 +307,11 @@ export default function SmartHomePage() {
               </p>
               <p className="text-brand-muted mb-6 leading-relaxed">
                 Seamlessly control lighting, climate, security, and entertainment — all from a
-                single, intuitive interface. Whether you're at home or away, your system keeps
+                single, intuitive interface. Whether you&apos;re at home or away, your system keeps
                 you in control.
               </p>
               <p className="text-gray-300 mb-8 leading-relaxed italic border-l-2 border-brand-primary pl-4">
-                "This isn't just technology — it's a smarter, more connected way to live."
+                &ldquo;This isn&apos;t just technology — it&apos;s a smarter, more connected way to live.&rdquo;
               </p>
               <div className="space-y-3">
                 <Link href="/contact?type=smart-home" className="btn-primary w-full justify-center">

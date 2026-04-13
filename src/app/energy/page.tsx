@@ -1,9 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import type { Metadata } from 'next'
 import Link from 'next/link'
-import { DollarSign, Leaf, BarChart3, Zap, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react'
+import { DollarSign, BarChart3, Zap, ArrowRight, CheckCircle2, AlertCircle } from 'lucide-react'
 import { calculateROI, estimateDLCRebate, STATE_INCENTIVES, ENERGY_CODES, ASHRAE_901_LPD } from '@/lib/energy/calculations'
 
 // NOTE: This is a client component; metadata moved to metadata.ts in server parent

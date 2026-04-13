@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Lightbulb, Thermometer, Clock, Moon, Sun, Smartphone, Leaf, CheckCircle2, ArrowRight, Phone } from 'lucide-react'
+import { Lightbulb, Thermometer, Clock, Moon, Smartphone, Leaf, CheckCircle2, ArrowRight, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -136,7 +136,7 @@ export default function SmartLightingPage() {
             </h2>
             <p className="section-subtitle">
               Smart thermostats learn your preferences and adjust automatically based on your schedule,
-              occupancy, and even the weather — ensuring comfort when you need it and savings when you don't.
+              occupancy, and even the weather — ensuring comfort when you need it and savings when you don&apos;t.
             </p>
           </div>
 
@@ -179,7 +179,7 @@ export default function SmartLightingPage() {
             <h2 className="section-title mb-4">Ready for a Smarter, More Comfortable Home?</h2>
             <p className="section-subtitle mb-8">
               From waking up to the ideal temperature to coming home to a perfectly lit space —
-              let's design your smart lighting and climate system today.
+              let&apos;s design your smart lighting and climate system today.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link href="/contact?type=smart-home&service=lighting" className="btn-primary">

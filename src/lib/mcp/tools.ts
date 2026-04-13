@@ -2,7 +2,7 @@
 // MCP SERVER — Etrenzik Agentic Tools
 // Model Context Protocol: Tools for AI agents to use
 // ============================================================
-import { PRODUCTS, searchProducts, getProductsByCategory, getDLCProducts } from '@/lib/data/products'
+import { PRODUCTS, searchProducts, getDLCProducts } from '@/lib/data/products'
 import { calculateROI, estimateDLCRebate, STATE_INCENTIVES, calculateSRECRevenue } from '@/lib/energy/calculations'
 import type { ROIInput } from '@/lib/energy/calculations'
 

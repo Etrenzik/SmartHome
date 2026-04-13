@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Lightbulb, Zap, Car, Home, Settings, Wrench, ArrowRight, CheckCircle2, Phone } from 'lucide-react'
+import { Lightbulb, Zap, Car, Home, Settings, Wrench, ArrowRight, Phone } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Commercial LED Lighting Services — Energy Audits, Installs & Controls',

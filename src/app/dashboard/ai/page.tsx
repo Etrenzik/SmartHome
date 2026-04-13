@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import {
-  Cpu, Wifi, WifiOff, RefreshCw, CheckCircle, XCircle, Zap,
+  Cpu, RefreshCw, CheckCircle, XCircle, Zap,
   Play, Terminal, Copy, ExternalLink, ChevronRight, AlertTriangle,
 } from 'lucide-react'
 

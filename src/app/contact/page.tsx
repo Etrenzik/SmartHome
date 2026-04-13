@@ -55,7 +55,7 @@ export default function ContactPage() {
           <span className="text-cyan-400 text-sm font-medium">We respond within 2 hours</span>
         </div>
         <h1 className="text-4xl md:text-6xl font-bold mb-4">
-          Let's <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-green-400">Light Up</span> Your Project
+          Let&apos;s <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-green-400">Light Up</span> Your Project
         </h1>
         <p className="text-gray-400 text-lg max-w-2xl mx-auto">
           From a single fixture to a full-facility retrofit — our team delivers quotes, audits, and installations fast. Norcross, GA and surrounding metro area.
@@ -132,7 +132,7 @@ export default function ContactPage() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <h2 className="text-2xl font-bold text-white mb-2">Get a Free Quote or Consultation</h2>
-                <p className="text-gray-400 text-sm mb-6">Fill out the form and we'll get back to you fast with pricing, energy savings estimates, and rebate info.</p>
+                <p className="text-gray-400 text-sm mb-6">Fill out the form and we&apos;ll get back to you fast with pricing, energy savings estimates, and rebate info.</p>
 
                 <div className="grid md:grid-cols-2 gap-5">
                   <Field label="Your Name *" required>

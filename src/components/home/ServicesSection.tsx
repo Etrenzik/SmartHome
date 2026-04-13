@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Lightbulb, Zap, Car, Home, Settings, Sun, ArrowRight } from 'lucide-react'
+import { Lightbulb, Zap, Home, Settings, Sun, ArrowRight } from 'lucide-react'
 
 const SERVICES = [
   {

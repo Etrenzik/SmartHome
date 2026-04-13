@@ -92,8 +92,8 @@ export default function SecurityCamerasPage() {
               Complete <span className="bg-gradient-to-r from-red-400 to-brand-primary bg-clip-text text-transparent">Home Protection</span>
             </h2>
             <p className="section-subtitle">
-              Smart security isn't just cameras — it's an integrated system that covers every entry point,
-              every hazard, and every moment. Here's what we protect your home with.
+              Smart security isn&apos;t just cameras — it&apos;s an integrated system that covers every entry point,
+              every hazard, and every moment. Here&apos;s what we protect your home with.
             </p>
           </div>
 

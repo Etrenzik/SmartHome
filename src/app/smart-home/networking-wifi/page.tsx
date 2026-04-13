@@ -129,7 +129,7 @@ export default function NetworkingWifiPage() {
                 All Connectivity Types <span className="text-gradient-green">Supported</span>
               </h3>
               <p className="text-brand-muted leading-relaxed mb-6">
-                Whether you're on DSL, cable, or fiber, our networks are optimized to work with any
+                Whether you&apos;re on DSL, cable, or fiber, our networks are optimized to work with any
                 internet provider and deliver the performance you expect. Struggling with dropped calls
                 or weak cellular signal? We have solutions for that too.
               </p>
@@ -142,7 +142,7 @@ export default function NetworkingWifiPage() {
                 ))}
               </div>
               <p className="text-brand-muted text-sm leading-relaxed">
-                If your current connection feels slow or unreliable, we'll upgrade your network with
+                If your current connection feels slow or unreliable, we&apos;ll upgrade your network with
                 high-performance equipment tailored to your needs.
               </p>
             </div>
@@ -161,7 +161,7 @@ export default function NetworkingWifiPage() {
               </h2>
               <p className="text-brand-muted leading-relaxed mb-4">
                 Stay connected no matter where you live with Starlink satellite internet — bringing
-                high-speed, low-latency service to areas traditional providers can't reach.
+                high-speed, low-latency service to areas traditional providers can&apos;t reach.
               </p>
               <p className="text-brand-muted leading-relaxed mb-8">
                 Stream, work, game, and browse with confidence thanks to improved speeds and reduced
@@ -194,7 +194,7 @@ export default function NetworkingWifiPage() {
             <Router className="w-12 h-12 text-brand-accent mx-auto mb-5" />
             <h2 className="section-title mb-4">Ready for Reliable Whole-Home Wi-Fi?</h2>
             <p className="section-subtitle mb-8">
-              We'll assess your home and design a network that delivers fast, reliable coverage
+              We&apos;ll assess your home and design a network that delivers fast, reliable coverage
               everywhere you need it. Free consultation included.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">

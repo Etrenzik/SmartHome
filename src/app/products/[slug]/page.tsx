@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getProductBySlug, PRODUCTS } from '@/lib/data/products'
-import { ArrowLeft, ShieldCheck, Tag, Zap, Package, Phone, Mail, CheckCircle2 } from 'lucide-react'
+import { ArrowLeft, Tag, Zap, Package, Phone, CheckCircle2 } from 'lucide-react'
 
 interface PageProps {
   params: { slug: string }

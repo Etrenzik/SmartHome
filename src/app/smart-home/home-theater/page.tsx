@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Tv, Volume2, Mic, Monitor, Film, Smartphone, CheckCircle2, ArrowRight, Phone } from 'lucide-react'
+import { Volume2, Mic, Monitor, Film, Smartphone, CheckCircle2, ArrowRight, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -111,7 +111,7 @@ export default function HomeTheaterPage() {
                 ultimate destination for entertainment.
               </p>
               <p className="text-brand-muted leading-relaxed mb-8">
-                Whether you're watching the latest blockbuster, streaming your favorite series, or
+                Whether you&apos;re watching the latest blockbuster, streaming your favorite series, or
                 gaming with friends — the experience is designed to impress.
               </p>
               <div>

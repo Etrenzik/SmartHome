@@ -71,7 +71,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid messages' }, { status: 400 })
     }
 
-    let extendedMessages: AIMessage[] = messages.map((m: { role: string; content: string }) => ({
+    const extendedMessages: AIMessage[] = messages.map((m: { role: string; content: string }) => ({
       role: m.role as AIMessage['role'],
       content: m.content,
     }))

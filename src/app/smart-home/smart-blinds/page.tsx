@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Blinds, Smartphone, Clock, Sun, Moon, Home, CheckCircle2, ArrowRight, Phone, Wind } from 'lucide-react'
+import { Smartphone, Clock, Sun, Moon, Home, CheckCircle2, ArrowRight, Phone, Wind } from 'lucide-react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -83,7 +83,7 @@ export default function SmartBlindsPage() {
               Precision Control for <span className="text-gradient">Every Window</span>
             </h2>
             <p className="section-subtitle">
-              Smart blinds let you command your entire home's window coverings with a tap, a word, or
+              Smart blinds let you command your entire home&apos;s window coverings with a tap, a word, or
               a pre-set schedule — no more climbing furniture or fiddling with cords.
             </p>
           </div>
