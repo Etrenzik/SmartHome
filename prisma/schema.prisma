@@ -1,0 +1,328 @@
+// This is your Prisma schema file.
+// Learn more at: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Users / Auth ──────────────────────────────────────────────────────────────
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  role          UserRole  @default(STAFF)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+}
+
+enum UserRole {
+  ADMIN
+  STAFF
+  CLIENT
+}
+
+// NextAuth adaptor tables
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ─── Products ──────────────────────────────────────────────────────────────────
+model Product {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  sku         String   @unique
+  category    String
+  description String
+  price       Float
+  msrp        Float?
+
+  wattage     Int
+  lumens      Int
+  cri         Int      @default(80)
+  cct         Int      @default(4000)
+  efficacy    Float
+  lifespan    Int      @default(50000)
+
+  dlcListed     Boolean @default(false)
+  dlcPremium    Boolean @default(false)
+  energyStar    Boolean @default(false)
+  ul4000        Boolean @default(false)
+
+  inStock     Boolean @default(true)
+  stockNotes  String?
+  leadTime    String?
+
+  features    String[]
+  applications String[]
+  images      String[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  quoteItems  QuoteItem[]
+}
+
+// ─── Leads & CRM ──────────────────────────────────────────────────────────────
+model Lead {
+  id                 String     @id @default(cuid())
+  name               String
+  email              String
+  phone              String?
+  company            String?
+  source             LeadSource
+  score              Int        @default(0)
+  status             LeadStatus @default(NEW)
+  projectDescription String?
+  notes              String?
+
+  // Qualification fields
+  fixtureCount   Int?
+  squareFootage  Int?
+  monthlyBill    Float?
+  currentTech    String?     // "T8 fluorescent", "HID", etc.
+  utilityCo      String?     // "Georgia Power", etc.
+  state          String?
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  quotes         Quote[]
+  workflowRuns   WorkflowRun[]
+  chatSessions   ChatSession[]
+}
+
+enum LeadSource {
+  CONTACT_FORM
+  WEBSITE_CHAT
+  AI_CHAT
+  PHONE
+  REFERRAL
+  TRADE_SHOW
+  COLD_OUTREACH
+  PARTNER
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL
+  NEGOTIATION
+  WON
+  LOST
+  NURTURING
+}
+
+// ─── Quotes ────────────────────────────────────────────────────────────────────
+model Quote {
+  id         String      @id @default(cuid())
+  number     String      @unique
+  leadId     String
+  lead       Lead        @relation(fields: [leadId], references: [id])
+  status     QuoteStatus @default(DRAFT)
+  validUntil DateTime?
+  notes      String?
+
+  subtotal    Float     @default(0)
+  discount    Float     @default(0)
+  tax         Float     @default(0)
+  total       Float     @default(0)
+
+  // Energy savings projections
+  annualSavings      Float?
+  paybackMonths      Int?
+  tenYearNPV         Float?
+  rebateAmount       Float?
+  co2ReductionTons   Float?
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  items QuoteItem[]
+}
+
+enum QuoteStatus {
+  DRAFT
+  SENT
+  VIEWED
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+model QuoteItem {
+  id        String  @id @default(cuid())
+  quoteId   String
+  quote     Quote   @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  unitPrice Float
+  total     Float
+  notes     String?
+}
+
+// ─── Projects / Installations ─────────────────────────────────────────────────
+model Project {
+  id          String        @id @default(cuid())
+  name        String
+  leadId      String?
+  status      ProjectStatus @default(PLANNING)
+  address     String?
+  city        String?
+  state       String?
+  startDate   DateTime?
+  endDate     DateTime?
+
+  fixturesInstalled Int?
+  totalWattsReduced Float?
+  annualKwhSaved    Float?
+  co2TonsAvoided    Float?
+
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum ProjectStatus {
+  PLANNING
+  AUDITING
+  PROPOSAL
+  APPROVED
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  ON_HOLD
+}
+
+// ─── Workflow Automation ───────────────────────────────────────────────────────
+model WorkflowRun {
+  id           String              @id @default(cuid())
+  workflowId   String
+  workflowName String?
+  status       WorkflowRunStatus   @default(TRIGGERED)
+  leadId       String?
+  lead         Lead?               @relation(fields: [leadId], references: [id])
+  context      Json?
+  result       Json?
+  errorMessage String?
+  triggeredAt  DateTime            @default(now())
+  completedAt  DateTime?
+}
+
+enum WorkflowRunStatus {
+  TRIGGERED
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+// ─── AI Chat Sessions ──────────────────────────────────────────────────────────
+model ChatSession {
+  id        String    @id @default(cuid())
+  leadId    String?
+  lead      Lead?     @relation(fields: [leadId], references: [id])
+  messages  Json      // Array of {role, content, timestamp}
+  metadata  Json?     // Browser/page context
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+// ─── Energy Audits ────────────────────────────────────────────────────────────
+model EnergyAudit {
+  id          String   @id @default(cuid())
+  leadId      String?
+  facility    String
+  address     String?
+  state       String?
+  squareFeet  Int?
+
+  // Existing system
+  existingFixtures    Int?
+  existingWatts       Float?
+  existingHours       Float?
+  existingKwhYear     Float?
+  utilityCostKwh      Float?
+
+  // Proposed system
+  proposedFixtures    Int?
+  proposedWatts       Float?
+  proposedKwhYear     Float?
+
+  // Results
+  annualSavingsKwh    Float?
+  annualSavingsDollars Float?
+  rebateEstimate      Float?
+  srecAnnualRevenue   Float?
+  co2TonsAvoided      Float?
+  paybackMonths       Int?
+  tenYearNPV          Float?
+
+  // ASHRAE compliance
+  ashraeZone         String?
+  spaceType          String?
+  lpdAllowed         Float?
+  lpdProposed        Float?
+  ashraeCompliant    Boolean?
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// ─── ESG Reports ──────────────────────────────────────────────────────────────
+model ESGReport {
+  id           String   @id @default(cuid())
+  period       String   // "2024-Q4", "2024-annual"
+  totalProjects Int?
+  totalFixtures Int?
+  kwhSaved      Float?
+  co2TonsAvoided Float?
+  treeEquivalent Int?
+  gasSavedGallons Float?
+  totalSavingsDollars Float?
+  rebatesCaptures Float?
+  data          Json?    // full breakdown
+  createdAt     DateTime @default(now())
+}
